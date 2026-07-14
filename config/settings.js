@@ -7,7 +7,7 @@ const NEXIA_CONFIG = {
   tagline: "Your Online Application Supporting Team",
   badgeText: "✨ Trusted for 16 Years of Service",
   whatsappNumber: "919961850698",
-  unlockUrl: "https://www.example.com/",
+  unlockUrl: "https://nexia-in.github.io/WelcomCustomer/",
   footer: {
     createdBy: "Created by Technical Wing",
     location: '"Nexia.in Olarikkara"',
