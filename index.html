@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050508" />
+  <meta name="description" content="Nexia Virtual Desk — Your Online Application Supporting Team" />
+  <title>Nexia Virtual Desk</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Floating particle background -->
+  <div id="particles" class="particles" aria-hidden="true"></div>
+  <div class="bg-gradient" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- Welcome Screen -->
+    <section id="screen-welcome" class="screen active" aria-label="Welcome">
+      <header class="hero">
+        <h1 id="company-name" class="hero-title"></h1>
+        <p id="company-tagline" class="hero-tagline"></p>
+        <div id="trust-badge" class="trust-badge glow-pulse"></div>
+      </header>
+
+      <div class="welcome-block fade-up">
+        <h2 class="welcome-title">Welcome, Guest!</h2>
+        <p class="welcome-sub">What would you like to do today?</p>
+        <p class="ml-text">സ്വാഗതം!</p>
+        <p class="ml-text">ആവശ്യ സേവനം തിരഞ്ഞെടുക്കുക </p>
+      </div>
+
+      <div class="service-cards">
+        <article class="glass-card" data-category="profile" tabindex="0" role="button" aria-label="Create Profile Segment">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h3 class="card-title">CREATE PROFILE SEGMENT</h3>
+          <p class="card-ml">പ്രൊഫൈൽ തയ്യാറാക്കുക</p>
+          <p class="card-desc">Create your</p>
+          <ul class="card-list">
+            <li>ATS CV</li>
+            <li>Resume</li>
+            <li>Portfolio</li>
+            <li>LinkedIn Profile</li>
+            <li>Cover Letter</li>
+            <li>Biodata</li>
+            <li>Other Services</li>
+          </ul>
+          <span class="card-cta">Click here to continue →</span>
+        </article>
+
+        <article class="glass-card" data-category="application" tabindex="0" role="button" aria-label="Online Application Support">
+          <div class="card-icon" aria-hidden="true">◈</div>
+          <h3 class="card-title">ONLINE APPLICATION SUPPORT</h3>
+          <p class="card-ml">ഓൺലൈൻ അപേക്ഷാ സേവനങ്ങൾ</p>
+          <p class="card-desc">Apply for</p>
+          <ul class="card-list">
+            <li>Jobs</li>
+            <li>Educational Applications</li>
+            <li>Government Certificates</li>
+            <li>University Certificates</li>
+            <li>Passport Services</li>
+            <li>Other Online Services</li>
+          </ul>
+          <span class="card-cta">Click here to continue →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Form Screen -->
+    <section id="screen-form" class="screen" aria-label="Service Request Form" hidden>
+      <button type="button" id="btn-back" class="btn-back" aria-label="Go back">← Back</button>
+
+      <div class="form-header fade-up">
+        <h2 id="form-category-title" class="form-title"></h2>
+        <p id="form-category-ml" class="form-ml"></p>
+      </div>
+
+      <form id="service-form" class="glass-form" novalidate>
+        <div class="form-group">
+          <label for="field-name">YOUR NAME <span class="label-en">(പേര്)</span></label>
+          <input type="text" id="field-name" name="name" autocomplete="name" required />
+          <span class="error-msg" id="error-name" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="field-phone">PHONE NUMBER <span class="label-en">(മൊബൈൽ നമ്പർ)</span></label>
+          <input type="tel" id="field-phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="10" required />
+          <span class="error-msg" id="error-phone" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="field-gender">GENDER <span class="label-en">(ലിംഗം)</span></label>
+          <select id="field-gender" name="gender" required>
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="error-msg" id="error-gender" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="field-dob">DATE OF BIRTH(DD/MM/YYYY) <span class="label-en">(ജനന തീയതി)</span></label>
+          <input type="text" id="field-dob" name="dob" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" required />
+          <span class="error-msg" id="error-dob" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="field-location">LOCATION <span class="label-en">(ഥലം)</span></label>
+          <input type="text" id="field-location" name="location" autocomplete="address-level2" required />
+          <span class="error-msg" id="error-location" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="field-service">PREFERRED SERVICE <span class="label-en">(ആവശ്യമായ സേവനം)</span></label>
+          <select id="field-service" name="preferredService" required>
+            <option value="">Select a service</option>
+          </select>
+          <span class="error-msg" id="error-preferredService" role="alert"></span>
+        </div>
+
+        <button type="submit" id="btn-submit" class="btn-primary ripple">
+          <span class="btn-text">Contact Nexia Virtual Desk</span>
+          <span class="btn-loader hidden" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="btn-reset" class="ripple" style="width: 100%; margin-top: 12px; padding: 14px 24px; font-size: 1rem; font-weight: 600; color: var(--text-primary); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); cursor: pointer;">
+          <span class="btn-text">Reset form</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Verification Screen -->
+    <section id="screen-verify" class="screen" aria-label="Verification" hidden>
+      <div class="glass-panel verify-panel fade-up">
+        <div class="verify-icon" aria-hidden="true">🔐</div>
+        <h2 class="verify-title">Nexia Verification</h2>
+
+        <p class="verify-msg">
+          Your request has been received.<br />
+          Our team is reviewing your request.<br />
+          Please wait for the Nexia Verification Code sent through WhatsApp.<br />
+          Once received, enter the code below to continue.
+        </p>
+
+        <p class="verify-msg ml-text">
+          നിങ്ങളുടെ അഭ്യർത്ഥന ലഭിച്ചു.<br />
+          ഞങ്ങളുടെ ടീം നിങ്ങളുടെ അഭ്യർത്ഥന പരിശോധിക്കുന്നു.<br />
+          WhatsApp വഴി അയച്ച Nexia Verification Code ലഭിക്കുന്നതുവരെ കാത്തിരിക്കുക.<br />
+          ലഭിച്ച ശേഷം, താഴെ കോഡ് നൽകി തുടരുക.
+        </p>
+
+        <div class="countdown-wrap">
+          <span class="countdown-label">Time remaining</span>
+          <div id="countdown" class="countdown" aria-live="polite">10:00</div>
+        </div>
+
+        <p id="timeout-msg" class="timeout-msg hidden" role="status"></p>
+
+        <div class="form-group verify-input-group">
+          <label for="verify-code">Nexia Verification Code</label>
+          <input type="text" id="verify-code" name="verifyCode" inputmode="numeric" autocomplete="one-time-code" />
+          <span class="error-msg" id="error-verify" role="alert"></span>
+        </div>
+
+        <button type="button" id="btn-verify" class="btn-primary ripple">Verify &amp; Continue</button>
+
+        <a id="unlock-link" class="unlock-link hidden" href="#" target="_blank" rel="noopener noreferrer">
+          Continue to Service →
+        </a>
+
+        <div id="success-animation" class="success-check hidden" aria-hidden="true">
+          <div class="checkmark">✓</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="premium-footer">
+    <p id="footer-created"></p>
+    <p id="footer-location"></p>
+    <p id="footer-copyright"></p>
+    <p id="footer-brand" class="footer-brand"></p>
+  </footer>
+
+  <script src="config/settings.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/verification.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

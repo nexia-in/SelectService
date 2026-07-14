@@ -1,0 +1,138 @@
+/* =========================================================
+   Nexia Virtual Desk — Responsive Styles
+   Mobile-first with tablet and desktop enhancements
+   ========================================================= */
+
+/* Small phones */
+@media (max-width: 360px) {
+  :root {
+    --spacing: 12px;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .glass-card {
+    padding: 18px;
+  }
+
+  .glass-form,
+  .verify-panel {
+    padding: 18px;
+  }
+}
+
+/* Standard mobile — default styles apply */
+
+/* Large phones / small tablets */
+@media (min-width: 481px) {
+  :root {
+    --max-width: 520px;
+    --spacing: 20px;
+  }
+
+  .hero {
+    padding: 40px 0 24px;
+  }
+
+  .glass-card {
+    padding: 28px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  :root {
+    --max-width: 640px;
+    --spacing: 24px;
+  }
+
+  .service-cards {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .service-cards .glass-card {
+    flex: 1;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+  }
+
+  .welcome-title {
+    font-size: 1.75rem;
+  }
+
+  .premium-footer {
+    padding: 20px;
+  }
+
+  .footer-brand {
+    font-size: 1.15rem !important;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  :root {
+    --max-width: 720px;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app {
+    padding-top: 40px;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding: 16px 0 8px;
+  }
+
+  .app {
+    padding-bottom: 100px;
+  }
+
+  .premium-footer {
+    padding: 10px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .particle-float {
+    animation: none;
+  }
+}
+
+/* Safe area for notched phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .premium-footer {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    padding-left: calc(var(--spacing) + env(safe-area-inset-left));
+    padding-right: calc(var(--spacing) + env(safe-area-inset-right));
+  }
+}
